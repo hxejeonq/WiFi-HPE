@@ -1,0 +1,130 @@
+diff --git a/data/person_in_wifi_3d/process.py b/data/person_in_wifi_3d/process.py
+index bba27a6..615f71b 100644
+--- a/data/person_in_wifi_3d/process.py
++++ b/data/person_in_wifi_3d/process.py
+@@ -85,23 +85,12 @@ def main():
+             csi_ph = phase_deno(csi)
+             csi_ph = np.angle(csi_ph).transpose(1,0,2,3).reshape((3,90,20))
+             csi = np.concatenate((csi_amp, csi_ph), axis=1)
+-            # store
+-            csi_amp_path = os.path.join(setting_path.split('/')[0], 'csi_amplitude')
+-            if not os.path.exists(csi_amp_path):
+-                os.makedirs(csi_amp_path)
+-            np.save(f'{csi_amp_path}/{str(name)}.npy', csi_amp)
++            # store (repro: save only csi_ap, which the feeder reads; the original saving code
++            # for csi_ap is commented out and has a syntax error)
++            csi_ap_path = os.path.join(setting_path.split('/')[0], 'csi_ap')
++            os.makedirs(csi_ap_path, exist_ok=True)
++            np.save(f'{csi_ap_path}/{str(name)}.npy', csi)
+ 
+-            csi_ph_path = os.path.join(setting_path.split('/')[0], 'csi_phase')
+-            if not os.path.exists(csi_ph_path):
+-                os.makedirs(csi_ph_path)
+-            np.save(f'{csi_ph_path}/{str(name)}.npy', csi_ph)
+-
+-            # csi_ap_path = os.path.join(setting_path.split('/')[0], 'csi_ap'):
+-            # if not os.path.exists(csi_ap_path):
+-            #     os.makedirs(csi_ap_path)
+-            # np.save(f'{csi_ap_path}/{str(name)}.npy', csi)
+-            
+-            print(f'Down: {csi_path}')
+     print('All Down.')
+ 
+             
+diff --git a/feeder/mmfi.py b/feeder/mmfi.py
+index 4492432..b47701b 100644
+--- a/feeder/mmfi.py
++++ b/feeder/mmfi.py
+@@ -209,7 +209,7 @@ class MMFi_Dataset(Dataset):
+         data_info = []
+         # read mmfi_action_segments.csv
+         seg_csv_path = '/root/autodl-tmp/WIFI_Pose_Estimation/MMFi_Dataset/MMFi_action_segments.csv'
+-        seg_csv = pd.read_csv(seg_csv_path)
++        seg_csv = pd.read_csv(seg_csv_path) if os.path.exists(seg_csv_path) else pd.DataFrame(columns=['Environment', 'Student', 'Action', 'Segments'])  # repro: CSV only used for segment units; skip if absent
+         # 初始化字典
+         action_dict = defaultdict(lambda: {'start': [], 'end': []})
+         # 解析并填充字典
+@@ -271,7 +271,7 @@ class MMFi_Dataset(Dataset):
+         data_info = []
+         # read mmfi_action_segments.csv
+         seg_csv_path = '/root/autodl-tmp/WIFI_Pose_Estimation/MMFi_Dataset/MMFi_action_segments.csv'
+-        seg_csv = pd.read_csv(seg_csv_path)
++        seg_csv = pd.read_csv(seg_csv_path) if os.path.exists(seg_csv_path) else pd.DataFrame(columns=['Environment', 'Student', 'Action', 'Segments'])  # repro: CSV only used for segment units; skip if absent
+         # 初始化字典
+         action_dict = defaultdict(lambda: {'start': [], 'end': []})
+         # 解析并填充字典
+@@ -334,7 +334,7 @@ class MMFi_Dataset(Dataset):
+         data_info = []
+         # read mmfi_action_segments.csv
+         seg_csv_path = '/root/autodl-tmp/WIFI_Pose_Estimation/MMFi_Dataset/MMFi_action_segments.csv'
+-        seg_csv = pd.read_csv(seg_csv_path)
++        seg_csv = pd.read_csv(seg_csv_path) if os.path.exists(seg_csv_path) else pd.DataFrame(columns=['Environment', 'Student', 'Action', 'Segments'])  # repro: CSV only used for segment units; skip if absent
+         # 初始化字典
+         action_dict = defaultdict(lambda: {'start': [], 'end': []})
+         # 解析并填充字典
+@@ -381,7 +381,7 @@ class MMFi_Dataset(Dataset):
+     #     data_info = []
+     #     # read mmfi_action_segments.csv
+     #     seg_csv_path = '/root/autodl-tmp/WIFI_Pose_Estimation/MMFi_Dataset/MMFi_action_segments.csv'
+-    #     seg_csv = pd.read_csv(seg_csv_path)
++    #     seg_csv = pd.read_csv(seg_csv_path) if os.path.exists(seg_csv_path) else pd.DataFrame(columns=['Environment', 'Student', 'Action', 'Segments'])  # repro: CSV only used for segment units; skip if absent
+     #     # 初始化字典
+     #     action_dict = defaultdict(lambda: {'start': [], 'end': []})
+     #     # 解析并填充字典
+@@ -427,7 +427,7 @@ class MMFi_Dataset(Dataset):
+         data_info = []
+         # read mmfi_action_segments.csv
+         seg_csv_path = '/root/autodl-tmp/WIFI_Pose_Estimation/MMFi_Dataset/MMFi_action_segments.csv'
+-        seg_csv = pd.read_csv(seg_csv_path)
++        seg_csv = pd.read_csv(seg_csv_path) if os.path.exists(seg_csv_path) else pd.DataFrame(columns=['Environment', 'Student', 'Action', 'Segments'])  # repro: CSV only used for segment units; skip if absent
+         # 初始化字典
+         action_dict = defaultdict(lambda: {'start': [], 'end': []})
+         # 解析并填充字典
+@@ -489,7 +489,7 @@ class MMFi_Dataset(Dataset):
+         data_info = []
+         # read mmfi_action_segments.csv
+         seg_csv_path = '/root/autodl-tmp/WIFI_Pose_Estimation/MMFi_Dataset/MMFi_action_segments.csv'
+-        seg_csv = pd.read_csv(seg_csv_path)
++        seg_csv = pd.read_csv(seg_csv_path) if os.path.exists(seg_csv_path) else pd.DataFrame(columns=['Environment', 'Student', 'Action', 'Segments'])  # repro: CSV only used for segment units; skip if absent
+         # 初始化字典
+         action_dict = defaultdict(lambda: {'start': [], 'end': []})
+         # 解析并填充字典
+diff --git a/model/model.py b/model/model.py
+index e9ed943..fef531b 100644
+--- a/model/model.py
++++ b/model/model.py
+@@ -285,7 +285,7 @@ class ViT_Pose_Decoder(torch.nn.Module):
+             x = x.view(-1, self.emb_dim, self.keypoints).permute(0,2,1)  
+        
+         # GCN
+-        adj = self.adj_matrix.to(feature.device)
++        adj = self.adj_matrix.to(x.device)  # repro: `feature` is undefined here
+         x = self.gconv1(x, adj)
+         x = self.gconv2(x, adj)
+         x = self.gconv3(x, adj)
+diff --git a/pretrain.py b/pretrain.py
+index 574df87..fecc78f 100644
+--- a/pretrain.py
++++ b/pretrain.py
+@@ -90,7 +90,7 @@ if __name__ == '__main__':
+                     mask_ratio=config['mask_ratio']).to(device)
+     optim = torch.optim.AdamW(model.parameters(), lr=config['base_learning_rate'] * config['batch_size'] / 256, betas=(0.9, 0.95), weight_decay=config['weight_decay'])
+     lr_func = lambda epoch: min((epoch + 1) / (config['warmup_epoch'] + 1e-8), 0.5 * (math.cos(epoch / config['total_epoch'] * math.pi) + 1))
+-    lr_scheduler = torch.optim.lr_scheduler.LambdaLR(optim, lr_lambda=lr_func, verbose=True)
++    lr_scheduler = torch.optim.lr_scheduler.LambdaLR(optim, lr_lambda=lr_func)  # repro: `verbose` removed in recent torch
+ 
+ 
+     # TODO: Codes for training (and saving models)
+diff --git a/train_pose.py b/train_pose.py
+index d383bc2..d9400b8 100644
+--- a/train_pose.py
++++ b/train_pose.py
+@@ -71,7 +71,7 @@ if __name__ == '__main__':
+     if config['pretrained_model_path'] is not None:
+         print('*'*20+'   Load Pretrain Weights   '+'*'*20)
+         print('*'*20+'  '+config['dataset_name']+','+config['setting']+','+config['experiment_name']+'   '+'*'*20)
+-        model = torch.load(config['pretrained_model_path'], map_location='cpu')
++        model = torch.load(config['pretrained_model_path'], map_location='cpu', weights_only=False)  # repro: torch>=2.6 default
+         writer = SummaryWriter(os.path.join('logs', config['dataset_name'], config['setting'], 'pose_pretrain',config['experiment_name']))
+         if config['dataset_name'] == 'mmfi-csi':
+             model = ViT_Pose_Decoder(model.encoder, keypoints=17, coor_num=3, token_num=114, dataset=config['dataset_name']).to(device)   # 72*5

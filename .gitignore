@@ -1,0 +1,12 @@
+/data
+/runs
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+lightning_logs/
+.venv/
+venv/

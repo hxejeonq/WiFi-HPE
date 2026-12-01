@@ -1,0 +1,10 @@
+# Tested versions. Install a CUDA build of torch for your GPU first if needed, e.g.
+#   pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+torch==2.5.1
+pytorch-lightning==2.6.5
+torchmetrics==1.9.0
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.0
+h5py==3.16.0
+tqdm==4.68.3
