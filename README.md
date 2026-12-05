@@ -14,7 +14,7 @@ The paper and the supplementary material are in [`paper/`](paper/): [`main.pdf`]
 ## Repository structure
 
 ```
-WiFi-HPE-CVPR2027/
+WiFi-HPE/
 ├── wifihpe/                 library code (imported, not run directly)
 │   ├── config.py            paths and shared settings, overridable by env vars
 │   ├── data/                MM-Fi and Person-in-WiFi 3D loaders
