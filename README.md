@@ -3,11 +3,9 @@
 Code for the CVPR 2027 submission **"Is WiFi Pose Estimation Just Retrieval?
 A Simple-Baseline Diagnosis and a Generalization-Aware Protocol"**.
 
-This anonymous repository lets reviewers reproduce the MM-Fi (P1–P3 × S1–S3) and
+This repository lets you reproduce the MM-Fi (P1–P3 × S1–S3) and
 Person-in-WiFi 3D results: the training-free kNN baseline (Sec. 4), the proposed
 evaluation protocol (Sec. 5), and the codebook model with uncertainty (Sec. 6).
-
-The paper and the supplementary material are in [`paper/`](paper/): [`main.pdf`](paper/main.pdf), [`supp.pdf`](paper/supp.pdf).
 
 > Source comments and some `--help` texts are in Korean. Identifiers, CLI option names and this README are in English.
 
@@ -24,7 +22,6 @@ WiFi-HPE/
 │   └── evaluate.py          checkpoint evaluation
 ├── scripts/                 entry points (python -m scripts.<name>)
 ├── baselines/dtpose/        configs, patch and scripts for our DT-Pose reproduction
-├── paper/                   paper and supplementary material
 └── tests/                   unit tests that run without the datasets
 ```
 
@@ -172,4 +169,4 @@ We thank the authors for making their data and code available.
 
 ## Citation
 
-Withheld for anonymous review.
+Coming soon.
